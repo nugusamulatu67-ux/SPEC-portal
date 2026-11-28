@@ -1,0 +1,45 @@
+{
+  "name": "spec-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SPEC — Software Programming and Engineering Club portal (Jimma Institute of Technology)",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @spec/api",
+    "dev:web": "npm run dev -w @spec/web",
+    "build": "npm run build -w @spec/web && npm run build -w @spec/api",
+    "start": "npm run start -w @spec/api",
+    "start:prod": "npm run start:prod -w @spec/api",
+    "db:generate": "npm run db:generate -w @spec/api",
+    "db:migrate": "npm run db:migrate -w @spec/api",
+    "db:deploy": "npm run db:deploy -w @spec/api",
+    "db:seed": "npm run db:seed -w @spec/api",
+    "typecheck": "npm run typecheck -w @spec/shared && npm run typecheck -w @spec/api && npm run typecheck -w @spec/web",
+    "test": "npm run test -w @spec/api && npm run test -w @spec/web",
+    "test:api": "npm run test -w @spec/api",
+    "test:web": "npm run test -w @spec/web",
+    "test:e2e": "npm run test:e2e -w @spec/web",
+    "format": "prettier --write \"{apps,packages}/**/*.{ts,tsx,css,json,md}\" \"docs/**/*.md\" \"*.{json,md,yaml}\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.4.2"
+  },
+  "allowScripts": {
+    "esbuild@0.27.2": true,
+    "esbuild@0.28.2": true,
+    "prisma@6.12.0": true,
+    "@prisma/client@6.12.0": true,
+    "@prisma/engines@6.12.0": true
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
